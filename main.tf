@@ -10,5 +10,12 @@ resource "aws_rds_cluster_snapshot_copy" "rds_cluster_snapshot_copies" {
   region                                = each.value.region
   shared_accounts                       = each.value.shared_accounts
   tags                                  = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 

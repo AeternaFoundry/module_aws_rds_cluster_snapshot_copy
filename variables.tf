@@ -12,6 +12,8 @@ Optional:
     - region
     - shared_accounts
     - tags
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
@@ -24,6 +26,9 @@ EOT
     region                                = optional(string)
     shared_accounts                       = optional(set(string))
     tags                                  = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+    }))
   }))
 }
 
